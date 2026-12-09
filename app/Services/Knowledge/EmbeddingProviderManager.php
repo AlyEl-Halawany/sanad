@@ -7,9 +7,7 @@ use InvalidArgumentException;
 
 class EmbeddingProviderManager
 {
-    public function __construct(private readonly ArabicNormalizer $normalizer)
-    {
-    }
+    public function __construct(private readonly ArabicNormalizer $normalizer) {}
 
     public function resolve(?string $name = null): EmbeddingProvider
     {

@@ -9,9 +9,7 @@ use Illuminate\Support\Str;
 
 class WebFormInboundProcessor
 {
-    public function __construct(private readonly RecordInboundMessage $recorder)
-    {
-    }
+    public function __construct(private readonly RecordInboundMessage $recorder) {}
 
     /**
      * @param  array{name:string, email:?string, phone:?string, subject:string, message:string, locale?:string}  $payload

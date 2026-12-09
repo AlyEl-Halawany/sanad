@@ -8,6 +8,7 @@ use App\Models\Conversation;
 use App\Models\ReplyDraft;
 use App\Models\User;
 use App\Services\Retrieval\HybridRetriever;
+use App\Services\Retrieval\RetrievedChunk;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -21,8 +22,7 @@ class DraftComposer
     public function __construct(
         private readonly HybridRetriever $retriever,
         private readonly ReplyDrafter $drafter,
-    ) {
-    }
+    ) {}
 
     public function compose(Conversation $conversation, ?User $user = null, ?string $instruction = null): ReplyDraft
     {
@@ -78,7 +78,7 @@ class DraftComposer
      * One citation per article, and only passages close to the best match, so
      * the agent is not handed three near-misses from three different articles.
      *
-     * @param  list<\App\Services\Retrieval\RetrievedChunk>  $results
+     * @param  list<RetrievedChunk>  $results
      * @return list<array<string, mixed>>
      */
     private function citations(array $results): array

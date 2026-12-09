@@ -24,8 +24,7 @@ class HybridRetriever
         private readonly LexicalSearcher $lexical,
         private readonly EmbeddingProvider $embedder,
         private readonly ArabicNormalizer $normalizer,
-    ) {
-    }
+    ) {}
 
     /**
      * @return list<RetrievedChunk>
@@ -53,14 +52,12 @@ class HybridRetriever
         $lexicalRanks = $this->ranks($lexicalScores);
         $semanticRanks = $this->ranks($semanticScores);
         $maxLexical = $lexicalScores === [] ? 0.0 : max($lexicalScores);
-        $maxSemantic = $semanticScores === [] ? 0.0 : max($semanticScores);
 
         $ids = array_values(array_unique(array_merge(array_keys($lexicalScores), array_keys($semanticScores))));
         $scored = [];
 
         foreach ($ids as $id) {
             $lexical = isset($lexicalScores[$id]) && $maxLexical > 0 ? $lexicalScores[$id] / $maxLexical : 0.0;
-            $semantic = isset($semanticScores[$id]) && $maxSemantic > 0 ? $semanticScores[$id] / $maxSemantic : 0.0;
             $rrf = 0.0;
             if (isset($lexicalRanks[$id])) {
                 $rrf += 1 / ($rrfK + $lexicalRanks[$id]);
@@ -69,11 +66,18 @@ class HybridRetriever
                 $rrf += 1 / ($rrfK + $semanticRanks[$id]);
             }
 
+            // The two evidence streams are normalised to their best hit for
+            // ranking, but the score the caller sees keeps the vector side at
+            // its absolute cosine, so `min_score` still rejects a question that
+            // shares nothing with the knowledge base instead of always promoting
+            // the least-bad chunk.
+            $semanticAbsolute = $semanticScores[$id] ?? 0.0;
+
             $scored[] = [
                 'id' => $id,
-                'score' => round($lexicalWeight * $lexical + (1 - $lexicalWeight) * $semantic, 4),
+                'score' => round($lexicalWeight * $lexical + (1 - $lexicalWeight) * $semanticAbsolute, 4),
                 'lexical' => round($lexical, 4),
-                'semantic' => round($semantic, 4),
+                'semantic' => round($semanticAbsolute, 4),
                 'rrf' => $rrf,
                 'lexical_rank' => $lexicalRanks[$id] ?? null,
                 'semantic_rank' => $semanticRanks[$id] ?? null,

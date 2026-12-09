@@ -24,8 +24,7 @@ class DeterministicEmbedder implements EmbeddingProvider
     public function __construct(
         private readonly ArabicNormalizer $normalizer,
         private readonly int $dimensions = 384,
-    ) {
-    }
+    ) {}
 
     public function name(): string
     {
@@ -93,7 +92,7 @@ class DeterministicEmbedder implements EmbeddingProvider
     }
 
     /**
-     * @param  list<float>  $vector
+     * @param  array<int, float>  $vector
      */
     private function accumulate(array &$vector, string $feature, float $weight): void
     {

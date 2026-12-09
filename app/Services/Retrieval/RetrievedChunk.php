@@ -13,14 +13,16 @@ class RetrievedChunk
         public readonly float $semanticScore,
         public readonly ?int $lexicalRank,
         public readonly ?int $semanticRank,
-    ) {
-    }
+    ) {}
 
     public function articleTitle(): string
     {
         return (string) $this->chunk->article?->title;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function citation(): array
     {
         return [

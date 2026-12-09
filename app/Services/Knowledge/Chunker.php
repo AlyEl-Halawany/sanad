@@ -9,9 +9,7 @@ namespace App\Services\Knowledge;
  */
 class Chunker
 {
-    public function __construct(private readonly ArabicNormalizer $normalizer)
-    {
-    }
+    public function __construct(private readonly ArabicNormalizer $normalizer) {}
 
     /**
      * @return list<array{position:int, content:string, content_normalized:string, token_count:int, checksum:string}>

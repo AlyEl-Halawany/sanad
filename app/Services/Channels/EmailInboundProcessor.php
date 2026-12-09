@@ -12,9 +12,7 @@ use App\Models\Conversation;
  */
 class EmailInboundProcessor
 {
-    public function __construct(private readonly RecordInboundMessage $recorder)
-    {
-    }
+    public function __construct(private readonly RecordInboundMessage $recorder) {}
 
     /**
      * @param  array<string, mixed>  $payload

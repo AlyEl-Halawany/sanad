@@ -2,19 +2,33 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int $id
+ * @property string $name
+ * @property string|null $description
+ * @property int $first_response_minutes
+ * @property int $resolution_minutes
+ * @property bool $business_hours_only
+ * @property int $escalation_grace_minutes
+ * @property string|null $priority
+ * @property bool $is_default
+ * @property CarbonInterface|null $created_at
+ * @property CarbonInterface|null $updated_at
+ */
 class SlaPolicy extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
         'name', 'description', 'first_response_minutes', 'resolution_minutes',
         'business_hours_only', 'escalation_grace_minutes', 'priority', 'is_default',
     ];
 
+    /**
+     * @return array<string, string>
+     */
     protected function casts(): array
     {
         return [
@@ -23,6 +37,9 @@ class SlaPolicy extends Model
         ];
     }
 
+    /**
+     * @return HasMany<Conversation, $this>
+     */
     public function conversations(): HasMany
     {
         return $this->hasMany(Conversation::class);

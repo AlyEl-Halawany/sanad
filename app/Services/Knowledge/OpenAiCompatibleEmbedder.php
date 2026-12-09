@@ -19,8 +19,7 @@ class OpenAiCompatibleEmbedder implements EmbeddingProvider
         private readonly string $model,
         private readonly int $dimensions,
         private readonly int $batchSize = 32,
-    ) {
-    }
+    ) {}
 
     public function name(): string
     {

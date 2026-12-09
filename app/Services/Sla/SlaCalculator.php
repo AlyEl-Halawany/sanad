@@ -5,6 +5,7 @@ namespace App\Services\Sla;
 use App\Enums\Priority;
 use App\Models\Conversation;
 use App\Models\SlaPolicy;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 
 /**
@@ -14,14 +15,12 @@ use Carbon\CarbonInterface;
  */
 class SlaCalculator
 {
-    public function __construct(private readonly BusinessClock $clock)
-    {
-    }
+    public function __construct(private readonly BusinessClock $clock) {}
 
     public function apply(Conversation $conversation, ?SlaPolicy $policy = null): Conversation
     {
         $policy ??= $conversation->slaPolicy
-            ?? SlaPolicy::resolveFor($conversation->priority?->value ?? Priority::Normal->value);
+            ?? SlaPolicy::resolveFor(optional($conversation->priority)->value ?? Priority::Normal->value);
 
         $start = $conversation->first_message_at
             ?? $conversation->created_at
@@ -35,7 +34,7 @@ class SlaCalculator
         return $conversation;
     }
 
-    public function dueAt(CarbonInterface $start, int $minutes, bool $businessHoursOnly = true): CarbonInterface
+    public function dueAt(CarbonInterface $start, int $minutes, bool $businessHoursOnly = true): CarbonImmutable
     {
         return $this->clock->addMinutes($start, $minutes, $businessHoursOnly);
     }

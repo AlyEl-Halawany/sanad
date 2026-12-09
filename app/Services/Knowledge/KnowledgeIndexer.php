@@ -4,7 +4,6 @@ namespace App\Services\Knowledge;
 
 use App\Contracts\EmbeddingProvider;
 use App\Models\KbArticle;
-use App\Services\Knowledge\ArabicNormalizer;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -17,8 +16,7 @@ class KnowledgeIndexer
         private readonly Chunker $chunker,
         private readonly EmbeddingProvider $embedder,
         private readonly ArabicNormalizer $normalizer,
-    ) {
-    }
+    ) {}
 
     public function index(KbArticle $article): int
     {

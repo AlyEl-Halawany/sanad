@@ -12,8 +12,7 @@ class OpenAiReplyDrafter implements ReplyDrafter
         private readonly string $baseUrl,
         private readonly string $apiKey,
         private readonly string $model,
-    ) {
-    }
+    ) {}
 
     public function provider(): string
     {
@@ -38,10 +37,10 @@ class OpenAiReplyDrafter implements ReplyDrafter
 
         $language = $request->locale === 'en' ? 'English' : 'Egyptian Arabic';
 
-        $system = "You are a customer support agent. Answer only from the numbered knowledge base passages. "
-            ."If the passages do not contain the answer, say that you will check with the team. "
+        $system = 'You are a customer support agent. Answer only from the numbered knowledge base passages. '
+            .'If the passages do not contain the answer, say that you will check with the team. '
             ."Never invent prices, deadlines or policy. Reply in {$language}. "
-            ."Keep it under 160 words, no subject line, no signature block beyond a short closing.";
+            .'Keep it under 160 words, no subject line, no signature block beyond a short closing.';
 
         $response = Http::withToken($this->apiKey)
             ->acceptJson()

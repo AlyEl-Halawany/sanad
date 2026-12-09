@@ -27,6 +27,5 @@ class InboundMessage
         public readonly array $attachments = [],
         public readonly ?string $locale = null,
         public readonly ?\DateTimeInterface $receivedAt = null,
-    ) {
-    }
+    ) {}
 }

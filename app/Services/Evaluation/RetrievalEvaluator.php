@@ -14,9 +14,7 @@ use RuntimeException;
  */
 class RetrievalEvaluator
 {
-    public function __construct(private readonly HybridRetriever $retriever)
-    {
-    }
+    public function __construct(private readonly HybridRetriever $retriever) {}
 
     /**
      * @param  list<array{id?:string, question:string, expected:string}>  $questions

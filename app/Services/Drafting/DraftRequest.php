@@ -15,6 +15,5 @@ class DraftRequest
         public readonly array $passages,
         public readonly string $locale,
         public readonly ?string $agentName = null,
-    ) {
-    }
+    ) {}
 }

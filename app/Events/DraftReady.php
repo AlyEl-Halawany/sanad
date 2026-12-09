@@ -13,9 +13,7 @@ class DraftReady implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public function __construct(public ReplyDraft $draft)
-    {
-    }
+    public function __construct(public ReplyDraft $draft) {}
 
     /**
      * @return array<int, PrivateChannel>

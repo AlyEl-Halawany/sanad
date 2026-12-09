@@ -21,6 +21,9 @@ enum ConversationStatus: string
     }
 
     /** Statuses that count as unresolved work in SLA reporting. */
+    /**
+     * @return list<string>
+     */
     public static function active(): array
     {
         return [self::Open->value, self::Pending->value, self::Snoozed->value];

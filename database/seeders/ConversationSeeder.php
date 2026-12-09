@@ -119,7 +119,7 @@ class ConversationSeeder extends Seeder
                 'channel' => Channel::Email, 'status' => ConversationStatus::Pending, 'priority' => Priority::Normal,
                 'agent' => 'mariam@sanad.test', 'hours_ago' => 52, 'replied_at_hours' => 49, 'tags' => ['فاتورة'],
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "من فضلكم فاتورة ضريبية للطلب 4412 باسم الشركة، الرقم الضريبي ٥٤٢-١٢٣-٤٥٦. محتاجينها قبل نهاية الشهر للإقرار."],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'من فضلكم فاتورة ضريبية للطلب 4412 باسم الشركة، الرقم الضريبي ٥٤٢-١٢٣-٤٥٦. محتاجينها قبل نهاية الشهر للإقرار.'],
                     ['direction' => MessageDirection::Outbound, 'agent' => 'mariam@sanad.test', 'body' => "أهلاً أستاذ هشام،\n\nسجلت طلب الفاتورة بالبيانات اللي بعتّها. الفاتورة الضريبية بتصدر خلال يوم عمل وتوصل على بريد الشركة المسجل في الطلب.\n\nلو محتاج نسخة ورقية مختومة، أقدر أجهزها للاستلام من الفرع."],
                 ],
             ],
@@ -129,7 +129,7 @@ class ConversationSeeder extends Seeder
                 'channel' => Channel::Email, 'status' => ConversationStatus::Resolved, 'priority' => Priority::Normal,
                 'agent' => 'ahmed@sanad.test', 'hours_ago' => 96, 'replied_at_hours' => 94,
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "الثلاجة سعرها ٣٢ ألف. ينفع أقسطها ١٢ شهر بدون فوائد على بطاقة بنك مصر؟"],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'الثلاجة سعرها ٣٢ ألف. ينفع أقسطها ١٢ شهر بدون فوائد على بطاقة بنك مصر؟'],
                     ['direction' => MessageDirection::Outbound, 'agent' => 'ahmed@sanad.test', 'body' => "أهلاً هبة،\n\nالتقسيط بدون فوائد متاح على البطاقات الائتمانية من بنوك مختارة لمدة ٦ أو ١٢ شهر للطلبات من ٥٬٠٠٠ جنيه وأكثر، والخيار بيظهر في صفحة الدفع بعد إدخال البطاقة.\n\nلو البنك رفض العملية، جرّبي مبلغ أقل أو بطاقة تانية، لأن الرفض بيتم من البنك وليس من المتجر."],
                 ],
             ],
@@ -139,7 +139,7 @@ class ConversationSeeder extends Seeder
                 'channel' => Channel::WebForm, 'status' => ConversationStatus::Open, 'priority' => Priority::High,
                 'agent' => 'ahmed@sanad.test', 'hours_ago' => 8, 'tags' => ['تركيب'],
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "هشتري تكييف ١.٥ حصان. التركيب مجاني ولا بفلوس؟ والمواسير القديمة اللي عندي ينفع تستخدم؟"],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'هشتري تكييف ١.٥ حصان. التركيب مجاني ولا بفلوس؟ والمواسير القديمة اللي عندي ينفع تستخدم؟'],
                 ],
             ],
             [
@@ -148,7 +148,7 @@ class ConversationSeeder extends Seeder
                 'channel' => Channel::Email, 'status' => ConversationStatus::Snoozed, 'priority' => Priority::Normal,
                 'agent' => 'mariam@sanad.test', 'hours_ago' => 120, 'replied_at_hours' => 118, 'tags' => ['استبدال'],
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "المكنسة اشتريتها يوم ٢٨ ومش عاجبني قوة الشفط. ينفع أستبدلها بموديل أعلى وأدفع الفرق؟"],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'المكنسة اشتريتها يوم ٢٨ ومش عاجبني قوة الشفط. ينفع أستبدلها بموديل أعلى وأدفع الفرق؟'],
                     ['direction' => MessageDirection::Outbound, 'agent' => 'mariam@sanad.test', 'body' => "أهلاً نورهان،\n\nالاستبدال متاح خلال ١٤ يوم من الاستلام بشرط أن الجهاز بحالته الأصلية وبكامل ملحقاته والتغليف. لو الموديل الأعلى متوفر، ينفع تدفعي الفرق.\n\nهجهز لك طلب الاستبدال وأرجع لك برقم المتابعة."],
                 ],
             ],
@@ -158,7 +158,7 @@ class ConversationSeeder extends Seeder
                 'channel' => Channel::Email, 'status' => ConversationStatus::Open, 'priority' => Priority::Low,
                 'agent' => null, 'hours_ago' => 60, 'tags' => ['ضمان'],
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "محتاج فلتر لتكييف موديل AS-18 اللي اشتريته من سنة. متوفر ولا لازم طلب؟"],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'محتاج فلتر لتكييف موديل AS-18 اللي اشتريته من سنة. متوفر ولا لازم طلب؟'],
                 ],
             ],
             [
@@ -167,18 +167,18 @@ class ConversationSeeder extends Seeder
                 'channel' => Channel::Email, 'status' => ConversationStatus::Open, 'priority' => Priority::High,
                 'agent' => 'ahmed@sanad.test', 'hours_ago' => 44, 'replied_at_hours' => 40, 'tags' => ['شكوى'],
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "الشحنة متأخرة ٥ أيام عن الميعاد المكتوب. آخر تحديث من ٣ أيام. أنا في طنطا والطلب دفعته بالبطاقة."],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'الشحنة متأخرة ٥ أيام عن الميعاد المكتوب. آخر تحديث من ٣ أيام. أنا في طنطا والطلب دفعته بالبطاقة.'],
                     ['direction' => MessageDirection::Outbound, 'agent' => 'ahmed@sanad.test', 'body' => "أهلاً منى،\n\nفتحت تحقيق مع شركة الشحن على الشحنة وهرد عليك خلال ٢٤ ساعة بالنتيجة. لو الشحنة اتأخرت أكتر من كده، عندك الحق تطلبي إلغاء واسترداد كامل."],
-                    ['direction' => MessageDirection::Inbound, 'body' => "تمام، بس محتاجة رد النهاردة لأني مسافرة بكرة."],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'تمام، بس محتاجة رد النهاردة لأني مسافرة بكرة.'],
                 ],
             ],
             [
                 'contact' => 'Omar Sherif', 'email' => 'omar.sherif@example.com', 'phone' => '01211223344', 'locale' => 'en',
                 'subject' => 'Delivery to Marsa Matrouh?',
                 'channel' => Channel::WebForm, 'status' => ConversationStatus::Open, 'priority' => Priority::Normal,
-                'agent' => null, 'hours_ago' => 6, 'locale' => 'en',
+                'agent' => null, 'hours_ago' => 6,
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "Hi, do you deliver a 16kg washing machine to Marsa Matrouh? And how long would it take? I need it before the weekend."],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'Hi, do you deliver a 16kg washing machine to Marsa Matrouh? And how long would it take? I need it before the weekend.'],
                 ],
             ],
             [
@@ -188,7 +188,7 @@ class ConversationSeeder extends Seeder
                 'channel' => Channel::Email, 'status' => ConversationStatus::Open, 'priority' => Priority::High,
                 'agent' => 'youssef@sanad.test', 'hours_ago' => 14, 'replied_at_hours' => 12,
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "محتاجين عرض سعر لـ ٢٠ تكييف ١.٥ حصان لمشروع في العاصمة الإدارية، مع التركيب. عندنا سجل تجاري وبطاقة ضريبية."],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'محتاجين عرض سعر لـ ٢٠ تكييف ١.٥ حصان لمشروع في العاصمة الإدارية، مع التركيب. عندنا سجل تجاري وبطاقة ضريبية.'],
                     ['direction' => MessageDirection::Outbound, 'agent' => 'youssef@sanad.test', 'body' => "Good morning,\n\nThank you for the request. Orders of this size fall under our corporate terms: 10 units or more, with a discount between 5% and 12% depending on the model, quoted formally and valid for 14 days. Delivery is to one agreed address and installation is handled by a dedicated team.\n\nPlease send the commercial register and tax card so I can issue the quotation."],
                 ],
             ],
@@ -198,7 +198,7 @@ class ConversationSeeder extends Seeder
                 'channel' => Channel::Email, 'status' => ConversationStatus::Resolved, 'priority' => Priority::Normal,
                 'agent' => 'mariam@sanad.test', 'hours_ago' => 150, 'replied_at_hours' => 147, 'tags' => ['ضمان'],
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "اشتريت غسالة من سنة و٨ شهور. الضمان لسه ساري؟ والموتور؟"],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'اشتريت غسالة من سنة و٨ شهور. الضمان لسه ساري؟ والموتور؟'],
                     ['direction' => MessageDirection::Outbound, 'agent' => 'mariam@sanad.test', 'body' => "أهلاً إيمان،\n\nالأجهزة الكبيرة عندنا بضمان سنتين على الجهاز وخمس سنوات على الموتور، والضمان يبدأ من تاريخ الفاتورة. يعني غسالتك لسه في الضمان.\n\nلو الفاتورة مش موجودة، رقم الموبايل المسجل في الطلب يكفي للبحث."],
                 ],
             ],
@@ -208,7 +208,7 @@ class ConversationSeeder extends Seeder
                 'channel' => Channel::WebForm, 'status' => ConversationStatus::Pending, 'priority' => Priority::Normal,
                 'agent' => 'ahmed@sanad.test', 'hours_ago' => 26, 'replied_at_hours' => 25,
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "حاولت أدفع بالبطاقة مرتين والبنك رفض. الفلوس اتخصمت ولا لأ؟"],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'حاولت أدفع بالبطاقة مرتين والبنك رفض. الفلوس اتخصمت ولا لأ؟'],
                     ['direction' => MessageDirection::Outbound, 'agent' => 'ahmed@sanad.test', 'body' => "أهلاً طارق،\n\nالرفض بيتم من البنك وليس من المتجر. المبلغ المحتجز بيرجع حسب سياسة البنك، وعادة من ٣ إلى ٧ أيام عمل. لو المبلغ مش رجع بعد المدة دي، ابعت لنا كشف بالعمليتين وهنساعدك في المتابعة مع البنك."],
                 ],
             ],
@@ -218,7 +218,7 @@ class ConversationSeeder extends Seeder
                 'channel' => Channel::WebForm, 'status' => ConversationStatus::Resolved, 'priority' => Priority::Low,
                 'agent' => 'ahmed@sanad.test', 'hours_ago' => 200, 'replied_at_hours' => 198,
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "ممكن أستلم الطلب من فرع سموحة النهاردة؟"],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'ممكن أستلم الطلب من فرع سموحة النهاردة؟'],
                     ['direction' => MessageDirection::Outbound, 'agent' => 'ahmed@sanad.test', 'body' => "أهلاً داليا،\n\nالاستلام من الفرع متاح، والطلب بيكون جاهز خلال ٣ ساعات عمل. محتاجين رقم الطلب وبطاقة الرقم القومي وقت الاستلام. فرع سموحة مفتوح من ١٠ صباحاً إلى ٩ مساءً."],
                 ],
             ],
@@ -228,7 +228,7 @@ class ConversationSeeder extends Seeder
                 'channel' => Channel::Email, 'status' => ConversationStatus::Open, 'priority' => Priority::High,
                 'agent' => null, 'hours_ago' => 3, 'tags' => ['شكوى'],
                 'messages' => [
-                    ['direction' => MessageDirection::Inbound, 'body' => "بعت رسالة يوم السبت ومحدش رد عليّ لحد النهاردة. ده مش أول مرة. محتاج أعرف فيه إيه."],
+                    ['direction' => MessageDirection::Inbound, 'body' => 'بعت رسالة يوم السبت ومحدش رد عليّ لحد النهاردة. ده مش أول مرة. محتاج أعرف فيه إيه.'],
                 ],
             ],
         ];

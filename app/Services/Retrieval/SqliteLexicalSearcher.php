@@ -3,7 +3,6 @@
 namespace App\Services\Retrieval;
 
 use App\Contracts\LexicalSearcher;
-use App\Services\Knowledge\ArabicNormalizer;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -13,10 +12,6 @@ use Illuminate\Support\Facades\DB;
  */
 class SqliteLexicalSearcher implements LexicalSearcher
 {
-    public function __construct(private readonly ArabicNormalizer $normalizer)
-    {
-    }
-
     public function search(string $normalizedQuery, int $limit): array
     {
         $terms = array_values(array_unique(preg_split('/\s+/u', $normalizedQuery) ?: []));

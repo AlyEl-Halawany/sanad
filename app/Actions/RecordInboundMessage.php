@@ -28,8 +28,7 @@ class RecordInboundMessage
     public function __construct(
         private readonly ThreadResolver $threads,
         private readonly SlaCalculator $sla,
-    ) {
-    }
+    ) {}
 
     public function handle(InboundMessage $inbound): Conversation
     {

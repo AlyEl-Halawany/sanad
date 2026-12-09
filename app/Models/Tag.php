@@ -2,16 +2,24 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+/**
+ * @property int $id
+ * @property string $name
+ * @property string $color
+ * @property CarbonInterface|null $created_at
+ * @property CarbonInterface|null $updated_at
+ */
 class Tag extends Model
 {
-    use HasFactory;
-
     protected $fillable = ['name', 'color'];
 
+    /**
+     * @return BelongsToMany<Conversation, $this>
+     */
     public function conversations(): BelongsToMany
     {
         return $this->belongsToMany(Conversation::class);

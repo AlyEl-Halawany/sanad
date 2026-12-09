@@ -13,9 +13,7 @@ class SlaBreached implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public function __construct(public SlaEscalation $escalation)
-    {
-    }
+    public function __construct(public SlaEscalation $escalation) {}
 
     /**
      * @return array<int, PrivateChannel>

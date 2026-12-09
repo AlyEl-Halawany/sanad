@@ -27,8 +27,7 @@ class GenerateReplyDraft implements ShouldQueue
         public int $conversationId,
         public ?int $userId = null,
         public ?string $instruction = null,
-    ) {
-    }
+    ) {}
 
     public function handle(DraftComposer $composer): void
     {

@@ -18,9 +18,7 @@ use Illuminate\Support\Collection;
  */
 class SlaMonitor
 {
-    public function __construct(private readonly BusinessClock $clock)
-    {
-    }
+    public function __construct(private readonly BusinessClock $clock) {}
 
     /**
      * @return Collection<int, SlaEscalation>
@@ -100,8 +98,7 @@ class SlaMonitor
      */
     private function breach(Conversation $conversation, SlaKind $kind, CarbonInterface $dueAt): array
     {
-        $policy = $conversation->slaPolicy;
-        $grace = $policy?->escalation_grace_minutes ?? 0;
+        $grace = optional($conversation->slaPolicy)->escalation_grace_minutes ?? 0;
         $breachedAt = $dueAt->copy()->addMinutes($grace);
 
         return [
