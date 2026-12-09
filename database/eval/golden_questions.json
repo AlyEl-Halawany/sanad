@@ -1,0 +1,32 @@
+{
+    "name": "sanad-kb-golden-v1",
+    "description": "Support questions an Egyptian appliance retailer actually receives, mapped to the article that answers them. Written before the retrieval stack was tuned so the numbers are not fitted to it.",
+    "questions": [
+        { "id": "q01", "question": "الشحنة بتوصل القاهرة في كام يوم؟", "expected": "delivery-times" },
+        { "id": "q02", "question": "هل بتوصلوا مرسى مطروح؟", "expected": "delivery-times" },
+        { "id": "q03", "question": "الشحنات بتخرج من المخزن الساعة كام؟", "expected": "delivery-times" },
+        { "id": "q04", "question": "أقصى مبلغ للدفع عند الاستلام كام؟", "expected": "cash-on-delivery" },
+        { "id": "q05", "question": "فيه رسوم على الدفع عند الاستلام؟", "expected": "cash-on-delivery" },
+        { "id": "q06", "question": "المندوب معاه فكة ولا لأ؟", "expected": "cash-on-delivery" },
+        { "id": "q07", "question": "عندي كام يوم إني أرجّع الجهاز؟", "expected": "returns-exchanges" },
+        { "id": "q08", "question": "المكنسة الكهربائية ينفع أرجّعها بعد الفتح؟", "expected": "returns-exchanges" },
+        { "id": "q09", "question": "الفلوس بترجع على البطاقة بعد كام يوم؟", "expected": "returns-exchanges" },
+        { "id": "q10", "question": "ضمان الغسالة كام سنة؟", "expected": "warranty" },
+        { "id": "q11", "question": "الضمان بيغطي الموتور؟", "expected": "warranty" },
+        { "id": "q12", "question": "الفلاتر واللمبات داخلة في الضمان؟", "expected": "warranty" },
+        { "id": "q13", "question": "تركيب التكييف بكام في الجيزة؟", "expected": "installation" },
+        { "id": "q14", "question": "المواسير الزيادة عن ٣ متر بكام؟", "expected": "installation" },
+        { "id": "q15", "question": "ينفع أقسط ١٢ شهر بدون فوائد؟", "expected": "installments" },
+        { "id": "q16", "question": "التقسيط الداخلي محتاج مقدم كام في المية؟", "expected": "installments" },
+        { "id": "q17", "question": "محتاج فاتورة ضريبية بالرقم الضريبي للشركة", "expected": "tax-invoice" },
+        { "id": "q18", "question": "الفاتورة بتصدر في كام يوم عمل؟", "expected": "tax-invoice" },
+        { "id": "q19", "question": "إزاي أتابع الشحنة بتاعتي؟", "expected": "order-tracking" },
+        { "id": "q20", "question": "رقم التتبع بيبدأ بإيه؟", "expected": "order-tracking" },
+        { "id": "q21", "question": "الجهاز وصل مكسور من الشحن أعمل إيه؟", "expected": "damaged-on-arrival" },
+        { "id": "q22", "question": "المعرض فاتح يوم الجمعة؟", "expected": "showroom-hours" },
+        { "id": "q23", "question": "فلتر التكييف بياخد قد إيه عشان يوصل؟", "expected": "spare-parts" },
+        { "id": "q24", "question": "عايزين عرض سعر لعشرين تكييف لمشروع", "expected": "corporate-orders" },
+        { "id": "q25", "question": "Do you deliver to Marsa Matrouh?", "expected": "delivery-times-en" },
+        { "id": "q26", "question": "How many days do I have to return an item?", "expected": "returns-exchanges-en" }
+    ]
+}
