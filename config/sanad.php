@@ -30,11 +30,16 @@ return [
         'k' => (int) env('SANAD_RETRIEVAL_K', 5),
         'min_score' => (float) env('SANAD_RETRIEVAL_MIN_SCORE', 0.12),
         'rrf_k' => 60,
+        // Lexical evidence is weighted above vector evidence because the default
+        // provider is a hashing embedder; lower this when a real embedding model
+        // is configured.
+        'lexical_weight' => (float) env('SANAD_LEXICAL_WEIGHT', 0.65),
         'candidate_pool' => 40,
     ],
 
     'drafts' => [
         'provider' => env('SANAD_DRAFT_PROVIDER', 'grounded'),
+        'model' => env('SANAD_DRAFT_MODEL', 'gpt-4o-mini'),
         'max_citations' => 3,
     ],
 
